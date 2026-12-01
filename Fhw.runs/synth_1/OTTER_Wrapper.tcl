@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "D:/Vivado/4280/trojan/Fhw.runs/synth_1/OTTER_Wrapper.tcl"
+  variable script "D:/Vivado/4280/4280-trojan/Fhw.runs/synth_1/OTTER_Wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -63,33 +63,34 @@ create_project -in_memory -part xc7a35ticpg236-1L
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir D:/Vivado/4280/trojan/Fhw.cache/wt [current_project]
-set_property parent.project_path D:/Vivado/4280/trojan/Fhw.xpr [current_project]
+set_property webtalk.parent_dir D:/Vivado/4280/4280-trojan/Fhw.cache/wt [current_project]
+set_property parent.project_path D:/Vivado/4280/4280-trojan/Fhw.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
-set_property ip_output_repo d:/Vivado/4280/trojan/Fhw.cache/ip [current_project]
+set_property ip_output_repo d:/Vivado/4280/4280-trojan/Fhw.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/Downloads/otter_memory.mem
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/Import/swfinalenhanced.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinal.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinalenhanced.mem
 }
 read_verilog -library xil_defaultlib -sv {
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/ALU.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BAG.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/SevSeg_SV/BCD.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BCG.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/new/CU_DCDR.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/new/CU_FSM.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/SevSeg_SV/CathodeDriver.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/IMMED_GEN.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/new/OTTER.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw2/hw2.srcs/sources_1/new/PROG_COUNT.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/hw3/hw3.srcs/sources_1/new/RAM.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/SevSeg_SV/SevSegDisp.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/sources_1/imports/233/otter_memory_v1_07.sv
-  D:/Vivado/4280/trojan/Fhw.srcs/sources_1/imports/Downloads/OTTER_Wrapper_v1_02.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BAG.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BCD.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BCG.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/CU_DCDR.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/CU_FSM.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/CathodeDriver.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/IMMED_GEN.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/PROG_COUNT.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/RAM.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/SevSegDisp.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER_Wrapper_v1_02.sv
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -100,12 +101,12 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc D:/Vivado/4280/trojan/Fhw.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
-set_property used_in_implementation false [get_files D:/Vivado/4280/trojan/Fhw.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+read_xdc D:/Vivado/4280/4280-trojan/Fhw.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
+set_property used_in_implementation false [get_files D:/Vivado/4280/4280-trojan/Fhw.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental D:/Vivado/4280/trojan/Fhw.srcs/utils_1/imports/synth_1/OTTER_Wrapper.dcp
+read_checkpoint -auto_incremental -incremental D:/Vivado/4280/4280-trojan/Fhw.srcs/utils_1/imports/synth_1/OTTER_Wrapper.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

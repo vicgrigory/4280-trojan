@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a35ticpg236-1L" LaunchTime="1795104124" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/OTTER_Wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7a35ticpg236-1L" LaunchTime="1796149150" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/OTTER_Wrapper.dcp">
   <File Type="PA-TCL" Name="OTTER_Wrapper.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="OTTER_Wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="OTTER_Wrapper_reports.tcl"/>
@@ -11,143 +11,151 @@
   <File Type="VDS-TIMING-PB" Name="OTTER_Wrapper_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/ALU.sv">
+    <File Path="$PSRCDIR/sources_1/imports/ALU.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/ALU.sv"/>
-        <Attr Name="ImportTime" Val="1740347439"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../ALU.sv"/>
+        <Attr Name="ImportTime" Val="1741830297"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BAG.sv">
+    <File Path="$PSRCDIR/sources_1/imports/BAG.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BAG.sv"/>
-        <Attr Name="ImportTime" Val="1740256536"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../BAG.sv"/>
+        <Attr Name="ImportTime" Val="1740698233"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/SevSeg_SV/BCD.sv">
+    <File Path="$PSRCDIR/sources_1/imports/BCD.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="C:/Users/victo/Downloads/SevSeg_SV/BCD.sv"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../BCD.sv"/>
         <Attr Name="ImportTime" Val="1740522906"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BCG.sv">
+    <File Path="$PSRCDIR/sources_1/imports/BCG.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw5/hw5.srcs/sources_1/new/BCG.sv"/>
-        <Attr Name="ImportTime" Val="1740357303"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../BCG.sv"/>
+        <Attr Name="ImportTime" Val="1740698219"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/new/CU_DCDR.sv">
+    <File Path="$PSRCDIR/sources_1/imports/CU_DCDR.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/new/CU_DCDR.sv"/>
-        <Attr Name="ImportTime" Val="1740359073"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../CU_DCDR.sv"/>
+        <Attr Name="ImportTime" Val="1741831850"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/new/CU_FSM.sv">
+    <File Path="$PSRCDIR/sources_1/imports/CU_FSM.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/new/CU_FSM.sv"/>
-        <Attr Name="ImportTime" Val="1740346487"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../CU_FSM.sv"/>
+        <Attr Name="ImportTime" Val="1741927361"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/SevSeg_SV/CathodeDriver.sv">
+    <File Path="$PSRCDIR/sources_1/imports/CathodeDriver.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="C:/Users/victo/Downloads/SevSeg_SV/CathodeDriver.sv"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../CathodeDriver.sv"/>
         <Attr Name="ImportTime" Val="1740522906"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/IMMED_GEN.sv">
+    <File Path="$PSRCDIR/sources_1/imports/IMMED_GEN.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw4/hw4.srcs/sources_1/new/IMMED_GEN.sv"/>
-        <Attr Name="ImportTime" Val="1740358537"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../IMMED_GEN.sv"/>
+        <Attr Name="ImportTime" Val="1795059497"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/new/OTTER.sv">
+    <File Path="$PSRCDIR/sources_1/imports/OTTER.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/new/OTTER.sv"/>
-        <Attr Name="ImportTime" Val="1740359009"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../OTTER.sv"/>
+        <Attr Name="ImportTime" Val="1741927314"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw2/hw2.srcs/sources_1/new/PROG_COUNT.sv">
+    <File Path="$PSRCDIR/sources_1/imports/PROG_COUNT.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw2/hw2.srcs/sources_1/new/PROG_COUNT.sv"/>
-        <Attr Name="ImportTime" Val="1740256903"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../PROG_COUNT.sv"/>
+        <Attr Name="ImportTime" Val="1741828938"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/hw3/hw3.srcs/sources_1/new/RAM.sv">
+    <File Path="$PSRCDIR/sources_1/imports/RAM.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/hw3/hw3.srcs/sources_1/new/RAM.sv"/>
-        <Attr Name="ImportTime" Val="1740256994"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../RAM.sv"/>
+        <Attr Name="ImportTime" Val="1740698209"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/SevSeg_SV/SevSegDisp.sv">
+    <File Path="$PSRCDIR/sources_1/imports/SevSegDisp.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="C:/Users/victo/Downloads/SevSeg_SV/SevSegDisp.sv"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../SevSegDisp.sv"/>
         <Attr Name="ImportTime" Val="1740522906"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/sources_1/imports/233/otter_memory_v1_07.sv">
+    <File Path="$PSRCDIR/sources_1/imports/otter_memory_v1_07.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../233/hw6/hw6.srcs/sources_1/imports/233/otter_memory_v1_07.sv"/>
-        <Attr Name="ImportTime" Val="1739462162"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../otter_memory_v1_07.sv"/>
+        <Attr Name="ImportTime" Val="1741901395"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/Downloads/OTTER_Wrapper_v1_02.sv">
+    <File Path="$PSRCDIR/sources_1/imports/OTTER_Wrapper_v1_02.sv">
       <FileInfo>
-        <Attr Name="ImportPath" Val="C:/Users/victo/Downloads/OTTER_Wrapper_v1_02.sv"/>
-        <Attr Name="ImportTime" Val="1740207567"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../OTTER_Wrapper_v1_02.sv"/>
+        <Attr Name="ImportTime" Val="1741927066"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/Downloads/otter_memory.mem">
+    <File Path="$PSRCDIR/sources_1/imports/otter_memory.mem">
       <FileInfo>
-        <Attr Name="ImportPath" Val="C:/Users/victo/Downloads/otter_memory.mem"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../otter_memory.mem"/>
         <Attr Name="ImportTime" Val="1740521369"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/imports/Import/swfinalenhanced.mem">
+    <File Path="$PSRCDIR/sources_1/imports/swfinal.mem">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../Import/swfinalenhanced.mem"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../swfinal.mem"/>
+        <Attr Name="ImportTime" Val="1741837754"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/swfinalenhanced.mem">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../swfinalenhanced.mem"/>
         <Attr Name="ImportTime" Val="1741906282"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
