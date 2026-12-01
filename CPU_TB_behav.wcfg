@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="CPU_TB_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="CPU_TB" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="79,038.333 ns"></ZoomStartTime>
+      <ZoomEndTime time="79,316.334 ns"></ZoomEndTime>
+      <Cursor1Time time="79,270.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="209"></NameColumnWidth>
+      <ValueColumnWidth column_width="75"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="20" />
+   <wvobject fp_name="/CPU_TB/CLK" type="logic">
+      <obj_property name="ElementShortName">CLK</obj_property>
+      <obj_property name="ObjectShortName">CLK</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/RST" type="logic">
+      <obj_property name="ElementShortName">RST</obj_property>
+      <obj_property name="ObjectShortName">RST</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/IN" type="array">
+      <obj_property name="ElementShortName">IN[31:0]</obj_property>
+      <obj_property name="ObjectShortName">IN[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider90">
+      <obj_property name="label">stuff to look at</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_COUNT" type="array">
+      <obj_property name="ElementShortName">PC_COUNT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC_COUNT[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/soback/CUFiniteStateMachine/CURRENT" type="array">
+      <obj_property name="ElementShortName">CURRENT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">CURRENT[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/ADDR" type="array">
+      <obj_property name="ElementShortName">ADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDR[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/WR" type="logic">
+      <obj_property name="ElementShortName">WR</obj_property>
+      <obj_property name="ObjectShortName">WR</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/OUT" type="array">
+      <obj_property name="ElementShortName">OUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OUT[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider43">
+      <obj_property name="label">debug</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/CPU_TB/soback/Memory/MEM_DOUT1" type="array">
+      <obj_property name="ElementShortName">MEM_DOUT1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_DOUT1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="group87" type="group">
+      <obj_property name="label">alu</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/ArithLogicUnit/alu_result" type="array">
+         <obj_property name="ElementShortName">alu_result[31:0]</obj_property>
+         <obj_property name="ObjectShortName">alu_result[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ArithLogicUnit/alu_fun" type="array">
+         <obj_property name="ElementShortName">alu_fun[3:0]</obj_property>
+         <obj_property name="ObjectShortName">alu_fun[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ArithLogicUnit/srcA" type="array">
+         <obj_property name="ElementShortName">srcA[31:0]</obj_property>
+         <obj_property name="ObjectShortName">srcA[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ArithLogicUnit/srcB" type="array">
+         <obj_property name="ElementShortName">srcB[31:0]</obj_property>
+         <obj_property name="ObjectShortName">srcB[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group48" type="group">
+      <obj_property name="label">srcbmux</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/b_0" type="array">
+         <obj_property name="ElementShortName">b_0[31:0]</obj_property>
+         <obj_property name="ObjectShortName">b_0[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/b_1" type="array">
+         <obj_property name="ElementShortName">b_1[31:0]</obj_property>
+         <obj_property name="ObjectShortName">b_1[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/b_2" type="array">
+         <obj_property name="ElementShortName">b_2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">b_2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/b_3" type="array">
+         <obj_property name="ElementShortName">b_3[31:0]</obj_property>
+         <obj_property name="ObjectShortName">b_3[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/ch" type="array">
+         <obj_property name="ElementShortName">ch[1:0]</obj_property>
+         <obj_property name="ObjectShortName">ch[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcB_MUX/b_out" type="array">
+         <obj_property name="ElementShortName">b_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">b_out[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group23" type="group">
+      <obj_property name="label">srcamux</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/srcA_MUX/a_0" type="array">
+         <obj_property name="ElementShortName">a_0[31:0]</obj_property>
+         <obj_property name="ObjectShortName">a_0[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcA_MUX/a_1" type="array">
+         <obj_property name="ElementShortName">a_1[31:0]</obj_property>
+         <obj_property name="ObjectShortName">a_1[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcA_MUX/ch" type="logic">
+         <obj_property name="ElementShortName">ch</obj_property>
+         <obj_property name="ObjectShortName">ch</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/srcA_MUX/a_out" type="array">
+         <obj_property name="ElementShortName">a_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">a_out[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group29" type="group">
+      <obj_property name="label">bcg</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/BranchConditionalGenerator/BCG_INP1" type="array">
+         <obj_property name="ElementShortName">BCG_INP1[31:0]</obj_property>
+         <obj_property name="ObjectShortName">BCG_INP1[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/BranchConditionalGenerator/BCG_INP2" type="array">
+         <obj_property name="ElementShortName">BCG_INP2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">BCG_INP2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/BranchConditionalGenerator/BCG_br_eq" type="logic">
+         <obj_property name="ElementShortName">BCG_br_eq</obj_property>
+         <obj_property name="ObjectShortName">BCG_br_eq</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/BranchConditionalGenerator/BCG_br_lt" type="logic">
+         <obj_property name="ElementShortName">BCG_br_lt</obj_property>
+         <obj_property name="ObjectShortName">BCG_br_lt</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/BranchConditionalGenerator/BCG_br_ltu" type="logic">
+         <obj_property name="ElementShortName">BCG_br_ltu</obj_property>
+         <obj_property name="ObjectShortName">BCG_br_ltu</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group35" type="group">
+      <obj_property name="label">reg</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/en" type="logic">
+         <obj_property name="ElementShortName">en</obj_property>
+         <obj_property name="ObjectShortName">en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/adr1" type="array">
+         <obj_property name="ElementShortName">adr1[4:0]</obj_property>
+         <obj_property name="ObjectShortName">adr1[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/adr2" type="array">
+         <obj_property name="ElementShortName">adr2[4:0]</obj_property>
+         <obj_property name="ObjectShortName">adr2[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/w_adr" type="array">
+         <obj_property name="ElementShortName">w_adr[4:0]</obj_property>
+         <obj_property name="ObjectShortName">w_adr[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/w_data" type="array">
+         <obj_property name="ElementShortName">w_data[31:0]</obj_property>
+         <obj_property name="ObjectShortName">w_data[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/R_CLK" type="logic">
+         <obj_property name="ElementShortName">R_CLK</obj_property>
+         <obj_property name="ObjectShortName">R_CLK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/rs1" type="array">
+         <obj_property name="ElementShortName">rs1[31:0]</obj_property>
+         <obj_property name="ObjectShortName">rs1[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/rs2" type="array">
+         <obj_property name="ElementShortName">rs2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">rs2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/RegisterFile/ram" type="array">
+         <obj_property name="ElementShortName">ram[0:31][31:0]</obj_property>
+         <obj_property name="ObjectShortName">ram[0:31][31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group114" type="group">
+      <obj_property name="label">imm</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_IR" type="array">
+         <obj_property name="ElementShortName">IMM_IR[31:7]</obj_property>
+         <obj_property name="ObjectShortName">IMM_IR[31:7]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_U" type="array">
+         <obj_property name="ElementShortName">IMM_U[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IMM_U[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_I" type="array">
+         <obj_property name="ElementShortName">IMM_I[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IMM_I[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_S" type="array">
+         <obj_property name="ElementShortName">IMM_S[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IMM_S[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_B" type="array">
+         <obj_property name="ElementShortName">IMM_B[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IMM_B[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ImmediateGenerator/IMM_J" type="array">
+         <obj_property name="ElementShortName">IMM_J[31:0]</obj_property>
+         <obj_property name="ObjectShortName">IMM_J[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group593" type="group">
+      <obj_property name="label">pc</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_RST" type="logic">
+         <obj_property name="ElementShortName">PC_RST</obj_property>
+         <obj_property name="ObjectShortName">PC_RST</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_WRITE" type="logic">
+         <obj_property name="ElementShortName">PC_WRITE</obj_property>
+         <obj_property name="ObjectShortName">PC_WRITE</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_DIN" type="array">
+         <obj_property name="ElementShortName">PC_DIN[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PC_DIN[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_CLK" type="logic">
+         <obj_property name="ElementShortName">PC_CLK</obj_property>
+         <obj_property name="ObjectShortName">PC_CLK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/ProgramCounter/PC_COUNT" type="array">
+         <obj_property name="ElementShortName">PC_COUNT[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PC_COUNT[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group599" type="group">
+      <obj_property name="label">pcmux</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_pcfour" type="array">
+         <obj_property name="ElementShortName">m_pcfour[31:0]</obj_property>
+         <obj_property name="ObjectShortName">m_pcfour[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_jr" type="array">
+         <obj_property name="ElementShortName">m_jr[31:0]</obj_property>
+         <obj_property name="ObjectShortName">m_jr[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_b" type="array">
+         <obj_property name="ElementShortName">m_b[31:0]</obj_property>
+         <obj_property name="ObjectShortName">m_b[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_j" type="array">
+         <obj_property name="ElementShortName">m_j[31:0]</obj_property>
+         <obj_property name="ObjectShortName">m_j[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_pcs" type="array">
+         <obj_property name="ElementShortName">m_pcs[1:0]</obj_property>
+         <obj_property name="ObjectShortName">m_pcs[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/pc_MUX/m_out" type="array">
+         <obj_property name="ElementShortName">m_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">m_out[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group1606" type="group">
+      <obj_property name="label">mem</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/CPU_TB/soback/Memory/MEM_DOUT2" type="array">
+         <obj_property name="ElementShortName">MEM_DOUT2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">MEM_DOUT2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/Memory/MEM_ADDR2" type="array">
+         <obj_property name="ElementShortName">MEM_ADDR2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">MEM_ADDR2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/Memory/MEM_DIN2" type="array">
+         <obj_property name="ElementShortName">MEM_DIN2[31:0]</obj_property>
+         <obj_property name="ObjectShortName">MEM_DIN2[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/Memory/MEM_RDEN2" type="logic">
+         <obj_property name="ElementShortName">MEM_RDEN2</obj_property>
+         <obj_property name="ObjectShortName">MEM_RDEN2</obj_property>
+      </wvobject>
+      <wvobject fp_name="/CPU_TB/soback/Memory/MEM_WE2" type="logic">
+         <obj_property name="ElementShortName">MEM_WE2</obj_property>
+         <obj_property name="ObjectShortName">MEM_WE2</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
