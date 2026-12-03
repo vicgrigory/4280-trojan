@@ -56,7 +56,6 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 4
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35ticpg236-1L
 
@@ -75,6 +74,7 @@ read_mem {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinal.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinalenhanced.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/LED.mem
 }
 read_verilog -library xil_defaultlib -sv {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv
