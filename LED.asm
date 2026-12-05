@@ -12,8 +12,7 @@ RESET:	li t0, 0 # Set counter variable
 	li t1, 1 # Set increment value
 	j LED
 
-LED:	lw t2, 0(t0)# Put counter in LED address
-	sw t2, 0(s0)
+LED:	sw t0, 0(s0)# Put counter in LED address
 	add t0, t0, t1 # Increment counter
 	add t1, t1, t1 # Increment increment var
 	jal BUTTON # Wait for a button press
@@ -22,13 +21,13 @@ LED:	lw t2, 0(t0)# Put counter in LED address
 	j RESET # If yes, reset and restart
 
 BUTTON: # This was copied and modified from my software final. It is my code.
-		li t3, 0 # Debouncer counter
-	CONF:	lw t4, 0(s1) # Debouncing section. It is not foolproof as the program sometimes will skip when pressing the button, but it works much better with this than without this.
-		bne t4, s3, CONF # Branch back if the button is not pressed
-	LETGO:	lw t4, 0(s1) # Load button
-		beqz t4, NO_RES # If there is not a 0 registered, restart the counter and check again
-		addi t3, zero, 0 # Restart the debouncer counter. Should only come here if we need to restart the counter (a zero was not registered)
+		li t2, 0 # Debouncer counter
+	CONF:	lw t3, 0(s1) # Debouncing section. It is not foolproof as the program sometimes will skip when pressing the button, but it works much better with this than without this.
+		bne t3, s3, CONF # Branch back if the button is not pressed
+	LETGO:	lw t3, 0(s1) # Load button
+		beqz t3, NO_RES # If there is not a 0 registered, restart the counter and check again
+		addi t2, zero, 0 # Restart the debouncer counter. Should only come here if we need to restart the counter (a zero was not registered)
 		j LETGO # Go back to check if the button was let go
-	NO_RES:	addi t3, t3, 1 # Increment debouncer counter
-		bne t3, s4, LETGO # If we did not register 0 500 times, restart
+	NO_RES:	addi t2, t2, 1 # Increment debouncer counter
+		bne t2, s4, LETGO # If we did not register 0 500 times, restart
 	ret
