@@ -75,6 +75,7 @@
     
     assign wordAddr2 = MEM_ADDR2[15:2];
     assign byteOffset = MEM_ADDR2[1:0];     // byte offset of memory address
+    assign wordAddr2 = MEM_ADDR2[15:2];
          
     // NOT USED IN OTTER
     //Check for misalligned or out of bounds memory accesses
@@ -101,8 +102,7 @@
             4'b0101: memory[wordAddr2][23:8]  <= MEM_DIN2[15:0];
             4'b0110: memory[wordAddr2][31:16] <= MEM_DIN2[15:0];
             4'b1000: memory[wordAddr2]        <= MEM_DIN2;          // sw
-			      //default: memory[wordAddr2]      <= 32'b0   // unsupported size, byte offset
-			      // removed to avoid mistakes causing memory to be zeroed.
+			      // default: memory[wordAddr2]      <= 32'b0   // unsupported size, byte offset
         endcase
       end
 
@@ -144,14 +144,17 @@
     // Memory Mapped IO
     always_comb begin
       if(MEM_ADDR2 >= 32'h00010000) begin  // external address range
+        weAddrValid = 1;                 // address
         IO_WR = MEM_WE2;                 // IO Write
         MEM_DOUT2 = ioBuffer;            // IO read from buffer
         weAddrValid = 0;                 // address beyond memory range
       end
       else begin
+        IO_WR = MEM_WE2;            // not MMIO
         IO_WR = 0;                  // not MMIO
         MEM_DOUT2 = memReadSized;   // output sized and sign extended data
         weAddrValid = MEM_WE2;      // address in valid memory range
+        IO_WR = IO_WR;
       end
     end
         
