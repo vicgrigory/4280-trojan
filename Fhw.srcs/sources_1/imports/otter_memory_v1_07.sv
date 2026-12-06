@@ -103,6 +103,7 @@
             4'b0110: memory[wordAddr2][31:16] <= MEM_DIN2[15:0];
             4'b1000: memory[wordAddr2]        <= MEM_DIN2;          // sw
 			      // default: memory[wordAddr2]      <= 32'b0   // unsupported size, byte offset
+            // add back later for functionality
         endcase
       end
 

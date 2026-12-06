@@ -42,10 +42,12 @@ module CU_DCDR(
             else alu_fun = {1'b0, func3};
             end
         7'b0010011: begin // I Type Immediates that end with i
-            alu_srcA = 1'b0;
+            alu_srcA = 1'b1;
             alu_srcB = 2'b01;
             pcSource = 2'b00;
             rf_wr_sel = 2'b11;
+            alu_srcA = 1'b0;
+            alu_srcB = 2'b01;
             if ((func3 == 3'b101 || func3 == 3'b001) && func7 == 1'b1) alu_fun = {1'b1, func3};
             else alu_fun = {1'b0, func3};
             end
