@@ -140,6 +140,9 @@ module CU_DCDR(
             alu_srcB = 0;
             pcSource = 0;
             rf_wr_sel = 3;
+            alu_srcA = 0;
+            alu_srcB = 0;
+            pcSource = 2'b00;
             end
     endcase
     end   
