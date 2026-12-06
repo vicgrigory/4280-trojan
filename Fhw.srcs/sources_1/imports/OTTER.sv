@@ -59,7 +59,20 @@ module OTTER(
     //RegFile
     logic [31:0] rf_wo; // Output of the MUX that is controlled by the rf_wr_sel signal
     logic [31:0] rs1_o; // Output from the Otter memory. _o is output.
-    REG_FILE RegisterFile (.en(regWrite_G), .adr1(ir[19:15]), .adr2(ir[24:20]), .w_adr(ir[11:7]), .w_data(rf_wo), .R_CLK(CLK_O), .rs1(rs1_o), .rs2(rs2_o));
+    REG_FILE RegisterFile (.en(regWrite_G),
+                            .adr1(ir[19:15]),
+                            .adr2(ir[24:20]),
+                            .w_adr(ir[11:7]),
+                            .w_data(rf_wo),
+                            .bogus1(32'b0),
+                            .bogus2(32'b0),
+                            .boguswadr(32'b0),
+                            .R_CLK(CLK_O),
+                            .bogusclk(32'b0),
+                            .rs1(rs1_o),
+                            .rs2(rs2_o),
+                            .bogus3(32'b0),
+                            .bogus4(32'b0));
     //RegFile MUX
     rf_wr_mux rf_wr_MUX (.rf_0(pcFour), .rf_1(32'b0), .rf_2(dout2), .rf_3(alu_res), .ch(rf_wr_sel_G), .rf_out(rf_wo));
     

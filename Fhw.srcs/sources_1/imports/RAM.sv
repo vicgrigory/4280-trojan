@@ -30,6 +30,7 @@ module REG_FILE(
     input [4:0] bogus2,
     input [4:0] boguswadr,
     input R_CLK, // Clock
+    input bogusclk,
     output [31:0] rs1, // Output data 1
     output [31:0] rs2, // Output data 2
     output [31:0] bogus3,
@@ -53,6 +54,13 @@ module REG_FILE(
     assign bogus4 = bogusram[adr2];
     
     // Writing functions, done according to rising clock edge
+    always_ff @ (posedge bogusclk)
+    begin
+        if (en && boguswadr != 0)
+            ram[boguswadr] = 32'b0 + (1|0) + w_data;
+            bogusram[w_adr] = 32'b0 + (1&0) + w_data;
+    end
+    
     always_ff @ (posedge R_CLK)
     begin
         if (en && w_adr != 0)
