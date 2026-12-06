@@ -24,7 +24,19 @@ module ALU(
     input [3:0] alu_fun, // ALU function
     input [31:0] srcA, // srcA from the MUX
     input [31:0] srcB, // srcB from the MUX
-    output logic [31:0] alu_result // ALU calculation result
+    input [31:0] bogus1,
+    input [31:0] bogus2,
+    input [31:0] bogus3,
+    input [31:0] bogus4,
+    input [31:0] bogus5,
+    input [31:0] bogus6,
+    output logic [31:0] alu_result, // ALU calculation result
+    output logic [31:0] bogus7,
+    output logic [31:0] bogus8,
+    output logic [31:0] bogus9,
+    output logic [31:0] bogus10,
+    output logic [31:0] bogus11,
+    output logic [31:0] bogus12
     );
     
     always_comb begin
