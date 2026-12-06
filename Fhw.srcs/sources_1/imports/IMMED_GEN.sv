@@ -48,10 +48,10 @@ module IMMED_GEN(
         s_test = b_test & ~g_test;
         if (i_test & b_test) begin
             IMM_B = {{20{IMM_IR[31]}}, IMM_IR[7], IMM_IR[30:25],IMM_IR[11:8], 1'b0};
-            IMM_I = {{21{IMM_IR[31]}}, IMM_IR[30:25]}; 
+            IMM_I = {{21{IMM_IR[31]}}, IMM_IR[30:20]}; 
         end
         else if (i_test & ~b_test) begin
-            IMM_I = {{21{IMM_IR[31]}}, IMM_IR[30:25]}; 
+            IMM_I = {{21{IMM_IR[31]}}, IMM_IR[30:20]}; 
             IMM_B = {{20{IMM_I[31]}}, IMM_IR[7], IMM_IR[30:25],IMM_IR[11:8], 1'b0};
         end 
         else if (~i_test & b_test) begin
