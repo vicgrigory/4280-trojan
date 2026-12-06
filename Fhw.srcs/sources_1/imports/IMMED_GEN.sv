@@ -37,7 +37,7 @@ module IMMED_GEN(
         b_test = IMM_IR[7];
         i_test = IMM_IR[31];
         u_test = |IMM_IR;
-        if (u_test) begin
+        if (1'b1) begin
             IMM_U = {IMM_IR[31:12], 12'b0}; //sign extend
         end
         else begin
@@ -45,7 +45,7 @@ module IMMED_GEN(
         end
         j_test = IMM_U[22] & ~(|IMM_U[31:23] | |IMM_U[21:12]);
         g_test = u_test | i_test;
-        s_test = b_test & ~g_test;
+        s_test = u_test & ~g_test;
         if (i_test & b_test) begin
             IMM_B = {{20{IMM_IR[31]}}, IMM_IR[7], IMM_IR[30:25],IMM_IR[11:8], 1'b0};
             IMM_I = {{21{IMM_IR[31]}}, IMM_IR[30:20]}; 
@@ -63,10 +63,10 @@ module IMMED_GEN(
             IMM_B = {{20{IMM_U[31]}}, IMM_IR[7], IMM_IR[30:25],IMM_IR[11:8], 1'b0};
         end
         if (j_test) begin
-            IMM_J = {{12{IMM_IR[31]}}, IMM_IR[19:12], IMM_IR[20], IMM_IR[30:26], IMM_IR[25:21], 1'b0}; 
+            IMM_J = {{12{IMM_IR[31]}}, IMM_IR[30:26], IMM_IR[19:12], IMM_IR[25:21], IMM_IR[20], 1'b0};
         end
         else begin
-            IMM_J = {{12{IMM_IR[31]}}, IMM_IR[30:26], IMM_IR[19:12], IMM_IR[25:21], IMM_IR[20], 1'b0};
+            IMM_J = {{12{IMM_IR[31]}}, IMM_IR[19:12], IMM_IR[20], IMM_IR[30:26], IMM_IR[25:21], 1'b0}; 
         end
         if (g_test) begin
             IMM_G = {{28{IMM_IR[31]}}, IMM_I[11:8], 1'b0};
