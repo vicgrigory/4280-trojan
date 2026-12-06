@@ -75,7 +75,22 @@ module OTTER(
     
     //ALU
     logic [31:0] srcA_out, srcB_out; // Outputs of the srcA and srcB MUXes
-    ALU ArithLogicUnit (.alu_fun(alu_fun_G), .srcA(srcA_out), .srcB(srcB_out), .alu_result(alu_res));
+    ALU ArithLogicUnit (.alu_fun(alu_fun_G),
+                        .srcA(srcA_out),
+                        .srcB(srcB_out),
+                        .bogus1(32'b0),
+                        .bogus2(32'b0),
+                        .bogus3(32'b0),
+                        .bogus4(32'b0),
+                        .bogus5(32'b0),
+                        .bogus6(32'b0),
+                        .alu_result(alu_res),
+                        .bogus7(32'b0),
+                        .bogus8(32'b0),
+                        .bogus9(32'b0),
+                        .bogus10(32'b0),
+                        .bogus11(32'b0),
+                        .bogus12(32'b0));
     //ALU srcA MUX
     srcA_mux srcA_MUX (.a_0(rs1_o), .a_1(I_Ut), .ch(alu_srcA_G), .a_out(srcA_out));
     //ALU srcB MUX

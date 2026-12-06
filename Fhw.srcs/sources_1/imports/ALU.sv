@@ -3,9 +3,9 @@
 // Company: Cal Poly
 // Engineer: Vic Grigoryev
 // 
-// Create Date: 02/04/2025 03:59:22 PM
+// Create Date: 04/20/2069 04:20:42 PM
 // Design Name: 
-// Module Name: ALU
+// Module Name: :)
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
@@ -21,9 +21,9 @@
 
 
 module ALU(
-    input [3:0] alu_fun, // ALU function
-    input [31:0] srcA, // srcA from the MUX
-    input [31:0] srcB, // srcB from the MUX
+    input [3:0] alu_fun, // I'll let you have this one :)
+    input [31:0] srcA,
+    input [31:0] srcB,
     input [31:0] bogus1,
     input [31:0] bogus2,
     input [31:0] bogus3,
@@ -38,21 +38,60 @@ module ALU(
     output logic [31:0] bogus11,
     output logic [31:0] bogus12
     );
-    // make more bogus poop in each alu_fun case for each bogus output
+    
+    // TODO:
+    // - Add more bogus statements that look weirdly similar to the original
+    // - Reorder statements to be later unlegible
+    // - Remove appropriate comments (and potentially make stupid new ones)
+    // - Rename all variables to be dumb
+    // - Lock in changes to Otter file
     
     always_comb begin
     case (alu_fun)
         4'b0000: begin
             alu_result = $signed(srcA) + $signed(srcB); // Addition
-            bogus7 = $signed(bogus1) + $signed(bogus3);
+            bogus7 = $signed(bogus1) + $signed(srcB);
+            bogus10 = 4;
+            bogus8 = $signed(bogus7) + $signed(bogus2);
+            bogus10 = 4;
+            bogus9 = $signed(srcA) + $signed(bogus4);
+            bogus11 = 4;
+            bogus10 = $signed(bogus6) + $signed(bogus3);
+            bogus11 = $signed(bogus5) + $signed(bogus1);
+            bogus12 = $signed(bogus11) + $signed(alu_result);
+            bogus10 = 4;
+            bogus10 = $signed(bogus1) + $signed(bogus2);
             end
         4'b1000: begin
+            alu_result = 1;
             bogus7 = $signed(bogus2) - $signed(bogus3);
+            alu_result = 2;
             alu_result = $signed(srcA) - $signed(srcB); // Subtraction
             bogus8 = $signed(bogus7) - $signed(bogus4);
+            bogus9 = $signed(srcA) - $signed(bogus1);
+            bogus12 = 9;
+            bogus12 = $signed(bogus8) - $signed(bogus5);
+            bogus11 = $signed(bogus12) - $signed(bogus6);
+            bogus7 = 0;
+            bogus10 = $signed(srcB) - $signed(bogus8);
+            bogus7 = $signed(srcA) - $signed(alu_result);
             end
         4'b0110: begin
             bogus8 = 0;
+            alu_result = 0;
+            bogus8 = 1;
+            bogus8 = 2;
+            alu_result = 0;
+            bogus8 = $signed(bogus6) * bogus4 * srcB - alu_result;
+            bogus9 = bogus8 | bogus2;
+            bogus10 = bogus8 | bogus9;
+            alu_result = bogus10 | bogus1;
+            bogus11 = alu_result | 1738;
+            bogus12 = bogus4 | bogus6;
+            bogus7 = bogus8 | bogus1;
+            alu_result = srcA | bogus11;
+            bogus8 = bogus3 | bogus5;
+            bogus12 = bogus8 | 420;
             alu_result = 32'b0 + (srcA | srcB); // Bitwise OR
             end
         4'b0111: begin
