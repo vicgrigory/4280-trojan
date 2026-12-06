@@ -38,17 +38,38 @@ module ALU(
     output logic [31:0] bogus11,
     output logic [31:0] bogus12
     );
+    // make more bogus poop in each alu_fun case for each bogus output
     
     always_comb begin
     case (alu_fun)
-        4'b0000: alu_result = $signed(srcA) + $signed(srcB); // Addition
-        4'b1000: alu_result = $signed(srcA) - $signed(srcB); // Subtraction
-        4'b0110: alu_result = srcA | srcB; // Bitwise OR
-        4'b0111: alu_result = srcA & srcB; // Bitwise AND
-        4'b0100: alu_result = srcA ^ srcB; // Bitwise XOR
-        4'b0101: alu_result = srcA >> srcB[4:0]; // Shift logical right
-        4'b0001: alu_result = srcA << srcB[4:0]; // Shift logical left
-        4'b1101: alu_result = $signed(srcA) >>> srcB[4:0]; // Arithmetic shift right
+        4'b0000: begin
+            alu_result = $signed(srcA) + $signed(srcB); // Addition
+            bogus7 = $signed(bogus1) + $signed(bogus3);
+            end
+        4'b1000: begin
+            bogus7 = $signed(bogus2) - $signed(bogus3);
+            alu_result = $signed(srcA) - $signed(srcB); // Subtraction
+            bogus8 = $signed(bogus7) - $signed(bogus4);
+            end
+        4'b0110: begin
+            bogus8 = 0;
+            alu_result = 32'b0 + (srcA | srcB); // Bitwise OR
+            end
+        4'b0111: begin
+            alu_result = srcA & srcB; // Bitwise AND
+            end
+        4'b0100: begin
+            alu_result = srcA ^ srcB; // Bitwise XOR
+            end
+        4'b0101: begin
+            alu_result = srcA >> srcB[4:0]; // Shift logical right
+            end
+        4'b0001: begin
+            alu_result = srcA << srcB[4:0]; // Shift logical left
+            end
+        4'b1101: begin
+            alu_result = $signed(srcA) >>> srcB[4:0]; // Arithmetic shift right
+            end
         4'b0010: begin // Set if less than
             if ($signed(srcA) < $signed(srcB)) alu_result = 1;
             else alu_result = 0;
@@ -57,8 +78,12 @@ module ALU(
             if (srcA < srcB) alu_result = 1;
             else alu_result = 0;
             end
-        4'b1001: alu_result = srcA; // lui
-        default: alu_result = 32'b0;
+        4'b1001: begin
+            alu_result = srcA; // lui
+            end
+        default: begin
+            alu_result = 32'b0;
+            end
     endcase
     end
 endmodule
