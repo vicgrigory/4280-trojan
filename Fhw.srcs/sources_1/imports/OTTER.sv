@@ -74,6 +74,7 @@ module OTTER(
     BAG BranchAddressGenerator (.BAG_I_T(I_It), .BAG_J_T(I_Jt), .BAG_B_T(I_Bt), .BAG_PC(pcC), .BAG_rs1(rs1_o), .BAG_jalr(b_jalr), .BAG_branch(b_branch), .BAG_jal(b_jal));
     
     //ALU
+    // - Rearrange inputs and outputs here
     logic [31:0] srcA_out, srcB_out; // Outputs of the srcA and srcB MUXes
     ALU ArithLogicUnit (.alu_fun(alu_fun_G),
                         .srcA(srcA_out),
@@ -85,7 +86,7 @@ module OTTER(
                         .bogus5(32'b0),
                         .bogus6(32'b0),
                         .alu_result(alu_res),
-                        .bogus7(32'b0),
+                        .bogus7(32'b0), // change to actual variable names
                         .bogus8(32'b0),
                         .bogus9(32'b0),
                         .bogus10(32'b0),
