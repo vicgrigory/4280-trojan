@@ -26,7 +26,7 @@ module CU_DCDR(
     input func7, br_eq, br_lt, br_ltu, // Function 7 bits and comparators
     output logic [3:0] alu_fun, // ALU function
     output logic [1:0] alu_srcB, pcSource, rf_wr_sel, // Signals for MUXes
-    output logic alu_srcA // and alu_srcA for the srcA MUX
+    output logic alu_srcA, // and alu_srcA for the srcA MUX
     output logic alu_srcC 
     );
     
