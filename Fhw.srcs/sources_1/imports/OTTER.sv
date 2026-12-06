@@ -68,7 +68,6 @@ module OTTER(
                             .bogus2(32'b0),
                             .boguswadr(32'b0),
                             .R_CLK(CLK_O),
-                            .bogusclk(32'b0),
                             .rs1(rs1_o),
                             .rs2(rs2_o),
                             .bogus3(32'b0),
