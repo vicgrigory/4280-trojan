@@ -126,10 +126,10 @@ module ALU(
         4'b0101: begin // issues.
 //            bogus10 = bogus6 >> bogus2[4:0];
 //            bogus11 = bogus10 >> bogus1[4:0];
-//            bogus9 = srcA >> 420;
-//            bogus12 = bogus5 >> srcA[4:0];
+            bogus9 = srcA >> 16;
+//            bogus12 = srcB >> srcA[4:0];
 //            bogus7 = bogus4 >> bogus3[4:0];
-//            alu_result = 69;
+            alu_result = 31;
 //            bogus9 = srcB >> bogus4[4:0];
             alu_result = srcA >> srcB[4:0]; // Shift logical right
 //            bogus8 = bogus12 >> bogus7[4:0];
@@ -166,38 +166,38 @@ module ALU(
 //            bogus7 = $signed(bogus10) >>> srcA[4:0];
             end
         4'b0010: begin // Set if less than
-            if ($signed(bogus1) < $signed(bogus5)) bogus9 = 1;
-            else bogus9 = 0;
-            if ($signed(bogus4) < $signed(bogus6)) bogus12 = 1;
-            else bogus12 = 0;
-            if ($signed(bogus2) < $signed(srcA)) bogus7 = 1;
-            else bogus7 = 0;
-            if ($signed(bogus3) < $signed(bogus4)) bogus8 = 1;
-            else bogus8 = 0;
+//            if ($signed(bogus1) < $signed(bogus5)) bogus9 = 1;
+//            else bogus9 = 0;
+//            if ($signed(bogus4) < $signed(bogus6)) bogus12 = 1;
+//            else bogus12 = 0;
+//            if ($signed(bogus2) < $signed(srcA)) bogus7 = 1;
+//            else bogus7 = 0;
+//            if ($signed(bogus3) < $signed(bogus4)) bogus8 = 1;
+//            else bogus8 = 0;
             if ($signed(srcA) < $signed(srcB)) alu_result = 1; // actually remove this lmao
             else alu_result = 0;
-            if ($signed(srcB) < $signed(bogus1)) bogus10 = 1;
-            else bogus10 = 0;
-            if ($signed(srcA) < $signed(bogus3)) bogus12 = 1;
-            else bogus12 = 0;
-            if ($signed(bogus5) < $signed(bogus2)) bogus11 = 1;
-            else bogus11 = 0;
+//            if ($signed(srcB) < $signed(bogus1)) bogus10 = 1;
+//            else bogus10 = 0;
+//            if ($signed(srcA) < $signed(bogus3)) bogus12 = 1;
+//            else bogus12 = 0;
+//            if ($signed(bogus5) < $signed(bogus2)) bogus11 = 1;
+//            else bogus11 = 0;
             end
         4'b0011: begin // Set if greater than
-            if (bogus5 < srcB) bogus8 = 1;
-            else bogus8 = 0;
-            if (bogus5 < bogus2) bogus11 = 1;
-            else bogus11 = 0;
-            if (bogus1 < bogus6) bogus7 = 1;
-            else bogus7 = 0;
-            if (bogus2 < bogus1) bogus9 = 1;
-            else bogus9 = 0;
-            if (bogus3 < srcA) bogus12 = 1;
-            else bogus12 = 0;
+//            if (bogus5 < srcB) bogus8 = 1;
+//            else bogus8 = 0;
+//            if (bogus5 < bogus2) bogus11 = 1;
+//            else bogus11 = 0;
+//            if (bogus1 < bogus6) bogus7 = 1;
+//            else bogus7 = 0;
+//            if (bogus2 < bogus1) bogus9 = 1;
+//            else bogus9 = 0;
+//            if (bogus3 < srcA) bogus12 = 1;
+//            else bogus12 = 0;
             if (srcA < srcB) alu_result = 1; // and this one
             else alu_result = 0;
-            if (bogus4 < bogus6) bogus10 = 1;
-            else bogus10 = 0;
+//            if (bogus4 < bogus6) bogus10 = 1;
+//            else bogus10 = 0;
             end
         4'b1001: begin
             bogus7 = bogus2;

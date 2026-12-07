@@ -58,20 +58,20 @@ module OTTER(
     
     //RegFile
     logic [31:0] rf_wo; // Output of the MUX that is controlled by the rf_wr_sel signal
-    logic [31:0] rs1_o; // Output from the Otter memory. _o is output.
+    logic [31:0] rs1_o, b3, b4; // Output from the Otter memory. _o is output.
     REG_FILE RegisterFile (.en(regWrite_G),
                             .adr1(ir[19:15]),
                             .adr2(ir[24:20]),
                             .w_adr(ir[11:7]),
                             .w_data(rf_wo),
-                            .bogus1(32'b0),
-                            .bogus2(32'b0),
-                            .boguswadr(32'b0),
+                            .bogus1(5'b0),
+                            .bogus2(5'b0),
+                            .boguswadr(5'b0),
                             .R_CLK(CLK_O),
                             .rs1(rs1_o),
                             .rs2(rs2_o),
-                            .bogus3(32'b0),
-                            .bogus4(32'b0));
+                            .bogus3(b3),
+                            .bogus4(b4));
     //RegFile MUX
     rf_wr_mux rf_wr_MUX (.rf_0(pcFour), .rf_1(32'b0), .rf_2(dout2), .rf_3(alu_res), .ch(rf_wr_sel_G), .rf_out(rf_wo));
     
@@ -88,22 +88,23 @@ module OTTER(
     //ALU
     // - Rearrange inputs and outputs here
     logic [31:0] srcA_out, srcB_out; // Outputs of the srcA and srcB MUXes
+    logic [31:0] b7, b8, b9, b10, b11, b12;
     ALU ArithLogicUnit (.alu_fun(alu_fun_G),
                         .srcA(srcA_out),
                         .srcB(srcB_out),
-                        .bogus1(32'b0),
-                        .bogus2(32'b0),
-                        .bogus3(32'b0),
-                        .bogus4(32'b0),
-                        .bogus5(32'b0),
-                        .bogus6(32'b0),
+                        .bogus1(32'b1),
+                        .bogus2(32'b1),
+                        .bogus3(32'b1),
+                        .bogus4(32'b1),
+                        .bogus5(32'b1),
+                        .bogus6(32'b1),
                         .alu_result(alu_res),
-                        .bogus7(32'b0), // change to actual variable names
-                        .bogus8(32'b0),
-                        .bogus9(32'b0),
-                        .bogus10(32'b0),
-                        .bogus11(32'b0),
-                        .bogus12(32'b0));
+                        .bogus7(b7),
+                        .bogus8(b8),
+                        .bogus9(b9),
+                        .bogus10(b10),
+                        .bogus11(b11),
+                        .bogus12(b12));
     //ALU srcA MUX
     srcA_mux srcA_MUX (.a_0(rs1_o), .a_1(I_Ut), .ch(alu_srcA_G), .a_out(srcA_out));
     //ALU srcB MUX

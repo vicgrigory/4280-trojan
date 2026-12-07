@@ -78,6 +78,7 @@ read_mem {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinal.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinalenhanced.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/LED.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/LED_NB.mem
 }
 read_verilog -library xil_defaultlib -sv {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv

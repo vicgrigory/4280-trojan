@@ -8,12 +8,12 @@
   **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Sun Dec  6 14:52:57 2026
+  **** Start of session at: Sun Dec  6 17:23:34 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source OTTER_Wrapper.tcl -notrace
-create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:12 . Memory (MB): peak = 531.270 ; gain = 201.082
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 532.527 ; gain = 201.043
 Command: read_checkpoint -auto_incremental -incremental D:/Vivado/4280/4280-trojan/Fhw.srcs/utils_1/imports/synth_1/OTTER_Wrapper.dcp
 INFO: [Vivado 12-5825] Read reference checkpoint from D:/Vivado/4280/4280-trojan/Fhw.srcs/utils_1/imports/synth_1/OTTER_Wrapper.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
@@ -27,9 +27,9 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 21304
+INFO: [Synth 8-7075] Helper process launched with PID 2908
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1386.898 ; gain = 450.770
+Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1385.348 ; gain = 449.051
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'OTTER_Wrapper' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER_Wrapper_v1_02.sv:17]
 INFO: [Synth 8-6157] synthesizing module 'OTTER' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:23]
@@ -39,20 +39,18 @@ INFO: [Synth 8-6157] synthesizing module 'CU_DCDR' [D:/Vivado/4280/4280-trojan/F
 INFO: [Synth 8-6155] done synthesizing module 'CU_DCDR' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/CU_DCDR.sv:23]
 INFO: [Synth 8-6157] synthesizing module 'PROG_COUNT' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/PROG_COUNT.sv:23]
 INFO: [Synth 8-6155] done synthesizing module 'PROG_COUNT' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/PROG_COUNT.sv:23]
-INFO: [Synth 8-6157] synthesizing module 'pc_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:117]
-INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:127]
-INFO: [Synth 8-6155] done synthesizing module 'pc_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:117]
+INFO: [Synth 8-6157] synthesizing module 'pc_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:118]
+INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:128]
+INFO: [Synth 8-6155] done synthesizing module 'pc_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:118]
 INFO: [Synth 8-6157] synthesizing module 'Memory' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv:48]
-INFO: [Synth 8-3876] $readmem data file 'LED.mem' is read successfully [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv:73]
+INFO: [Synth 8-3876] $readmem data file 'LED_NB.mem' is read successfully [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv:73]
 INFO: [Synth 8-155] case statement is not full and has no default [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv:95]
 INFO: [Synth 8-6155] done synthesizing module 'Memory' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/otter_memory_v1_07.sv:48]
 INFO: [Synth 8-6157] synthesizing module 'REG_FILE' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/RAM.sv:23]
 INFO: [Synth 8-6155] done synthesizing module 'REG_FILE' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/RAM.sv:23]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:73]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:74]
-INFO: [Synth 8-6157] synthesizing module 'rf_wr_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:167]
-INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:173]
-INFO: [Synth 8-6155] done synthesizing module 'rf_wr_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:167]
+INFO: [Synth 8-6157] synthesizing module 'rf_wr_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:168]
+INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:174]
+INFO: [Synth 8-6155] done synthesizing module 'rf_wr_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:168]
 INFO: [Synth 8-6157] synthesizing module 'BCG' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BCG.sv:23]
 INFO: [Synth 8-6155] done synthesizing module 'BCG' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BCG.sv:23]
 INFO: [Synth 8-6157] synthesizing module 'IMMED_GEN' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/IMMED_GEN.sv:23]
@@ -61,18 +59,12 @@ INFO: [Synth 8-6157] synthesizing module 'BAG' [D:/Vivado/4280/4280-trojan/Fhw.s
 INFO: [Synth 8-6155] done synthesizing module 'BAG' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BAG.sv:23]
 INFO: [Synth 8-6157] synthesizing module 'ALU' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv:23]
 INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv:23]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:101]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:102]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:103]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:104]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:105]
-WARNING: [Synth 8-2900] ignoring illegal expression in output port connection [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:106]
-INFO: [Synth 8-6157] synthesizing module 'srcA_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:137]
-INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:143]
-INFO: [Synth 8-6155] done synthesizing module 'srcA_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:137]
-INFO: [Synth 8-6157] synthesizing module 'srcB_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:151]
-INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:157]
-INFO: [Synth 8-6155] done synthesizing module 'srcB_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:151]
+INFO: [Synth 8-6157] synthesizing module 'srcA_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:138]
+INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:144]
+INFO: [Synth 8-6155] done synthesizing module 'srcA_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:138]
+INFO: [Synth 8-6157] synthesizing module 'srcB_mux' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:152]
+INFO: [Synth 8-226] default block is never used [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:158]
+INFO: [Synth 8-6155] done synthesizing module 'srcB_mux' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:152]
 INFO: [Synth 8-6155] done synthesizing module 'OTTER' (0#1) [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:23]
 INFO: [Synth 8-6157] synthesizing module 'SevSegDisp' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/SevSegDisp.sv:21]
 INFO: [Synth 8-6157] synthesizing module 'BCD' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/BCD.sv:18]
@@ -105,18 +97,18 @@ WARNING: [Synth 8-7129] Port bogus2[2] in module REG_FILE is either unconnected 
 WARNING: [Synth 8-7129] Port bogus2[1] in module REG_FILE is either unconnected or has no load
 WARNING: [Synth 8-7129] Port bogus2[0] in module REG_FILE is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.129 ; gain = 576.000
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.004 ; gain = 575.707
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.129 ; gain = 576.000
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.004 ; gain = 575.707
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.129 ; gain = 576.000
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1512.004 ; gain = 575.707
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.048 . Memory (MB): peak = 1512.129 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 1512.004 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -127,28 +119,28 @@ INFO: [Project 1-236] Implementation specific constraints were found while readi
 Resolution: To avoid this warning, move constraints listed in [.Xil/OTTER_Wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1604.824 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1606.273 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1604.824 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1606.273 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Constraint Validation : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35ticpg236-1L
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:28 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'CURRENT_reg' in module 'CU_FSM'
 ---------------------------------------------------------------------------------------------------
@@ -168,7 +160,7 @@ WARNING: [Synth 8-327] inferring latch for variable 'bogus10_reg' [D:/Vivado/428
 WARNING: [Synth 8-327] inferring latch for variable 'bogus11_reg' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv:57]
 WARNING: [Synth 8-327] inferring latch for variable 'bogus12_reg' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv:60]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:29 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -208,7 +200,7 @@ Detailed RTL Component Info :
 	   2 Input    1 Bit        Muxes := 3     
 	   4 Input    1 Bit        Muxes := 4     
 	   9 Input    1 Bit        Muxes := 1     
-	  12 Input    1 Bit        Muxes := 1     
+	  12 Input    1 Bit        Muxes := 2     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -346,7 +338,7 @@ WARNING: [Synth 8-3332] Sequential element (bogus10_reg[29]) is unused and will 
 WARNING: [Synth 8-3332] Sequential element (bogus10_reg[28]) is unused and will be removed from module ALU.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:38 ; elapsed = 00:00:43 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:42 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
  Sort Area is  bogus71_5 : 0 0 : 2701 4456 : Used 1 time 0
  Sort Area is  bogus71_5 : 0 1 : 1755 4456 : Used 1 time 0
@@ -396,13 +388,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:47 ; elapsed = 00:00:53 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:48 ; elapsed = 00:00:52 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:47 ; elapsed = 00:00:53 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Timing Optimization : Time (s): cpu = 00:00:48 ; elapsed = 00:00:52 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -462,7 +454,7 @@ INFO: [Synth 8-7052] The timing for the instance CPU/Memory/memory_reg_bram_14 (
 INFO: [Synth 8-7052] The timing for the instance CPU/Memory/memory_reg_bram_15 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance CPU/Memory/memory_reg_bram_15 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:48 ; elapsed = 00:00:55 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Technology Mapping : Time (s): cpu = 00:00:50 ; elapsed = 00:00:53 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -480,37 +472,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:55 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished IO Insertion : Time (s): cpu = 00:00:57 ; elapsed = 00:01:01 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:57 ; elapsed = 00:01:01 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -548,18 +540,18 @@ Report Cell Usage:
 |21    |OBUF     |    28|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 201 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:41 ; elapsed = 00:01:00 . Memory (MB): peak = 1604.824 ; gain = 576.000
-Synthesis Optimization Complete : Time (s): cpu = 00:00:56 ; elapsed = 00:01:03 . Memory (MB): peak = 1604.824 ; gain = 668.695
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:43 ; elapsed = 00:00:59 . Memory (MB): peak = 1606.273 ; gain = 575.707
+Synthesis Optimization Complete : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1606.273 ; gain = 669.977
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 1604.824 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.045 . Memory (MB): peak = 1606.273 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 316 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1604.824 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1606.273 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 15 instances were transformed.
   LD => LDCE: 1 instance 
@@ -568,10 +560,10 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 
 Synth Design complete | Checksum: de2f7d
 INFO: [Common 17-83] Releasing license: Synthesis
-105 Infos, 134 Warnings, 0 Critical Warnings and 0 Errors encountered.
+105 Infos, 126 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:04 ; elapsed = 00:01:15 . Memory (MB): peak = 1604.824 ; gain = 1069.152
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1604.824 ; gain = 0.000
+synth_design: Time (s): cpu = 00:01:06 ; elapsed = 00:01:13 . Memory (MB): peak = 1606.273 ; gain = 1069.543
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1606.273 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'D:/Vivado/4280/4280-trojan/Fhw.runs/synth_1/OTTER_Wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file OTTER_Wrapper_utilization_synth.rpt -pb OTTER_Wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 14:54:31 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 17:25:06 2026...

@@ -1,10 +1,13 @@
 Vivado Simulator v2024.1
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/Xilinx/Vivado/2024.1/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot OTTER_Wrapper_behav xil_defaultlib.OTTER_Wrapper xil_defaultlib.glbl -log elaborate.log 
+Running: C:/Xilinx/Vivado/2024.1/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot CPU_TB_behav xil_defaultlib.CPU_TB xil_defaultlib.glbl -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 5 for port 'bogus1' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:67]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 5 for port 'bogus2' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:68]
+WARNING: [VRFC 10-3091] actual bit length 32 differs from formal bit length 5 for port 'boguswadr' [D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/OTTER.sv:69]
 Completed static elaboration
 Starting simulation data flow analysis
 Completed simulation data flow analysis
@@ -23,9 +26,6 @@ Compiling module xil_defaultlib.ALU
 Compiling module xil_defaultlib.srcA_mux
 Compiling module xil_defaultlib.srcB_mux
 Compiling module xil_defaultlib.OTTER
-Compiling module xil_defaultlib.BCD
-Compiling module xil_defaultlib.CathodeDriver
-Compiling module xil_defaultlib.SevSegDisp
-Compiling module xil_defaultlib.OTTER_Wrapper
+Compiling module xil_defaultlib.CPU_TB
 Compiling module xil_defaultlib.glbl
-Built simulation snapshot OTTER_Wrapper_behav
+Built simulation snapshot CPU_TB_behav
