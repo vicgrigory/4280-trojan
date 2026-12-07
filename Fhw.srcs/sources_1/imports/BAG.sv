@@ -2,21 +2,21 @@
 //////////////////////////////////////////////////////////////////////////////////
 // Company: Cal Poly
 // Engineer: Vic Grigoryev
-// 
+//
 // Create Date: 02/12/2025 06:50:25 PM
-// Design Name: 
+// Design Name:
 // Module Name: BAG
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
+// Project Name:
+// Target Devices:
+// Tool Versions:
+// Description:
+//
+// Dependencies:
+//
 // Revision:
 // Revision 0.01 - File Created
 // Additional Comments:
-// 
+//
 //////////////////////////////////////////////////////////////////////////////////
 
 
@@ -33,12 +33,12 @@ module BAG(
     logic [31:0] BCG_jalr_test;
     logic [31:0] BCG_branch_test;
     logic [31:0] BCG_jal_test;
-    logic exclusive = BAG_I_T[11] ^ BAG_B_T[31]; // check the exclusivity
+    wire exclusive = BAG_I_T[11] ^ BAG_B_T[31]; // check the exclusivity
     always_comb begin
         if (exclusive) begin
-            BAG_jalr = BAG_rs1 + BAG_J_T; // unsigned
-            BAG_branch = BAG_rs1 + BAG_B_T; // unsigned
-            BAG_jal = BAG_PC + BAG_I_T; // unsigned
+            BAG_jalr = BAG_rs1 + BAG_I_T; // unsigned
+            BAG_branch = BAG_PC + BAG_B_T; // unsigned
+            BAG_jal = BAG_PC + BAG_J_T; // unsigned
         end
         else begin
             BAG_jalr = $signed(BAG_rs1) + $signed(BAG_I_T); // signed
