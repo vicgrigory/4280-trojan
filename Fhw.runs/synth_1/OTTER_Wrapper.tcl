@@ -58,7 +58,7 @@ if {$::dispatch::connected} {
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 4
 set_param xicom.use_bs_reader 1
-set_param bd.open.in_stealth_mode 2
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35ticpg236-1L
 
@@ -78,6 +78,7 @@ read_mem {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinal.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/swfinalenhanced.mem
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/LED.mem
+  D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/LED_NB.mem
 }
 read_verilog -library xil_defaultlib -sv {
   D:/Vivado/4280/4280-trojan/Fhw.srcs/sources_1/imports/ALU.sv

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a35ticpg236-1L" LaunchTime="1796438412" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/OTTER_Wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7a35ticpg236-1L" LaunchTime="1796610040" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/OTTER_Wrapper.dcp">
   <File Type="PA-TCL" Name="OTTER_Wrapper.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="OTTER_Wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="OTTER_Wrapper_reports.tcl"/>
@@ -165,6 +165,14 @@
       <FileInfo>
         <Attr Name="ImportPath" Val="$PPRDIR/../../../LED.mem"/>
         <Attr Name="ImportTime" Val="1796293179"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/LED_NB.mem">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../LED_NB.mem"/>
+        <Attr Name="ImportTime" Val="1796603061"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
