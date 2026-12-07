@@ -5,7 +5,7 @@
 	li s1, 0x11000080 # Set UP button address
 	li s2, 256 # Set final counter value
 	li s3, 1 # Set button compare value
-	li s4, 500 # Final count for the debouncer
+	li s4, 10000 # Final count for the debouncer
 	j RESET
 
 RESET:	li t0, 0 # Set counter variable
