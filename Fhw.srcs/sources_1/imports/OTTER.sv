@@ -87,8 +87,16 @@ module OTTER(
     //RegFile MUX
     rf_wr_mux rf_wr_MUX (.rf_0(pcFour), .rf_1(32'b0), .rf_2(dout2), .rf_3(alu_res), .ch(rf_wr_sel_G), .rf_out(rf_wo));
     
+    logic gt, equ, gtu;
     //Branch Conditional Generator
-    BCG BranchConditionalGenerator (.BCG_INP1(rs1_o), .BCG_INP2(rs2_o), .BCG_br_eq(br_eq_cu), .BCG_br_lt(br_lt_cu), .BCG_br_ltu(br_ltu_cu));
+    BCG BranchConditionalGenerator (.BCG_INP1(rs1_o),
+                                    .BCG_INP2(rs2_o),
+                                    .BCG_br_eq(br_eq_cu),
+                                    .BCG_br_lt(br_lt_cu),
+                                    .BCG_br_gt(gt),
+                                    .BCG_br_equ(equ),
+                                    .BCG_br_ltu(br_ltu_cu),
+                                    .BCG_br_gtu(gtu));
     
     //Immediate Generator
     logic [31:0] I_Ut, I_It, I_St, I_Bt, I_Jt; // Immediate value outputs.
