@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
-| Date         : Sun Dec  6 18:22:18 2026
+| Date         : Sun Dec  6 19:01:51 2026
 | Host         : Victop running 64-bit major release  (build 9200)
 | Command      : report_utilization -file OTTER_Wrapper_utilization_synth.rpt -pb OTTER_Wrapper_utilization_synth.pb
 | Design       : OTTER_Wrapper
@@ -157,8 +157,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | LUT6     |  709 |                 LUT |
 | LUT2     |  266 |                 LUT |
-| LUT4     |  248 |                 LUT |
-| LUT5     |  215 |                 LUT |
+| LUT4     |  247 |                 LUT |
+| LUT5     |  216 |                 LUT |
 | FDRE     |  152 |        Flop & Latch |
 | LUT3     |  151 |                 LUT |
 | MUXF7    |  135 |               MuxFx |

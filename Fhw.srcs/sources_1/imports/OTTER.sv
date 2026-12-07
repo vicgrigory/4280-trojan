@@ -40,7 +40,19 @@ module OTTER(
     logic [3:0] alu_fun_G; // ALU function output
     logic [1:0] alu_srcB_G, pcSource_G, rf_wr_sel_G; // Other output signals used for various modules
     logic alu_srcA_G; // and alu_srcA that is used for the MUX.
-    CU_DCDR CUDecoder (.opcode(ir[6:0]), .func3(ir[14:12]), .func7(ir[30]), .br_eq(br_eq_cu), .br_lt(br_lt_cu), .br_ltu(br_ltu_cu), .alu_fun(alu_fun_G), .alu_srcB(alu_srcB_G), .pcSource(pcSource_G), .rf_wr_sel(rf_wr_sel_G), .alu_srcA(alu_srcA_G));
+    logic srcC;
+    CU_DCDR CUDecoder (.opcode(ir[6:0]),
+                        .func3(ir[14:12]),
+                        .func7(ir[30]),
+                        .br_eq(br_eq_cu),
+                        .br_lt(br_lt_cu),
+                        .br_ltu(br_ltu_cu),
+                        .alu_fun(alu_fun_G),
+                        .alu_srcB(alu_srcB_G),
+                        .pcSource(pcSource_G),
+                        .rf_wr_sel(rf_wr_sel_G),
+                        .alu_srcA(alu_srcA_G),
+                        .alu_srcC(srcC));
     
     //Program Counter
     logic [31:0] pcmux_output; // Output for the program counter MUX. Inputted into the program counter.
