@@ -30,7 +30,20 @@ module BAG(
     output logic [31:0] BAG_branch, // branch address
     output logic [31:0] BAG_jal // jal address
     );
-    assign BAG_jalr = $signed(BAG_rs1) + $signed(BAG_I_T);
-    assign BAG_branch = $signed(BAG_PC) + $signed(BAG_B_T);
-    assign BAG_jal = $signed(BAG_PC) + $signed(BAG_J_T);
+    logic [31:0] BCG_jalr_test;
+    logic [31:0] BCG_branch_test;
+    logic [31:0] BCG_jal_test;
+    logic exclusive = BAG_I_T[11] ^ BAG_B_T[31]; // check the exclusivity
+    always_comb begin
+        if (exclusive) begin
+            BAG_jalr = BAG_rs1 + BAG_J_T; // unsigned
+            BAG_branch = BAG_rs1 + BAG_B_T; // unsigned
+            BAG_jal = BAG_PC + BAG_I_T; // unsigned
+        end
+        else begin
+            BAG_jalr = $signed(BAG_rs1) + $signed(BAG_I_T); // signed
+            BAG_branch = $signed(BAG_PC) + $signed(BAG_B_T); // signed
+            BAG_jal = $signed(BAG_PC) + $signed(BAG_J_T); // signed
+        end
+    end
 endmodule
