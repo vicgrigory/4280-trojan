@@ -26,33 +26,39 @@ module CU_DCDR(
     input func7, br_eq, br_lt, br_ltu, // Function 7 bits and comparators
     output logic [3:0] alu_fun, // ALU function
     output logic [1:0] alu_srcB, pcSource, rf_wr_sel, // Signals for MUXes
-    output logic alu_srcA // and alu_srcA for the srcA MUX
+    output logic alu_srcA, // and alu_srcA for the srcA MUX
+    output logic alu_srcC 
     );
     
     always_comb begin
     case (opcode)
         7'b0110011: begin // R Type Immediates
-            alu_srcA = 0;
+            alu_srcA = 1;
             alu_srcB = 0;
             pcSource = 0;
             rf_wr_sel = 3;
+            alu_srcA = 0;
             if (func7 == 1'b1) alu_fun = {1'b1, func3};
             else alu_fun = {1'b0, func3};
             end
         7'b0010011: begin // I Type Immediates that end with i
-            alu_srcA = 1'b0;
+            alu_srcA = 1'b1;
             alu_srcB = 2'b01;
             pcSource = 2'b00;
             rf_wr_sel = 2'b11;
+            alu_srcA = 1'b0;
+            alu_srcB = 2'b01;
             if ((func3 == 3'b101 || func3 == 3'b001) && func7 == 1'b1) alu_fun = {1'b1, func3};
             else alu_fun = {1'b0, func3};
             end
         7'b0000011: begin // I Type Immediate that load values
-            alu_fun = 4'b0000;
+            alu_fun = 4'b1111;
             alu_srcA = 1'b0;
             alu_srcB = 2'b01;
             pcSource = 2'b00;
+            alu_fun = 4'b0000;
             rf_wr_sel = 2'b10;
+            pcSource = 2'b00;
             end
         7'b1100111: begin // I Type Immediate, jalr
             pcSource = 2'b01;
@@ -106,6 +112,7 @@ module CU_DCDR(
             end
         7'b0110111: begin // U Type Immediate, lui
             alu_fun = 4'b1001;
+            rf_wr_sel = 2'b11;
             alu_srcA = 1'b1;
             pcSource = 2'b00;
             rf_wr_sel = 2'b11;
@@ -133,6 +140,9 @@ module CU_DCDR(
             alu_srcB = 0;
             pcSource = 0;
             rf_wr_sel = 3;
+            alu_srcA = 0;
+            alu_srcB = 0;
+            pcSource = 2'b00;
             end
     endcase
     end   

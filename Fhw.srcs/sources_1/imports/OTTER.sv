@@ -80,7 +80,7 @@ module OTTER(
     
     //Immediate Generator
     logic [31:0] I_Ut, I_It, I_St, I_Bt, I_Jt; // Immediate value outputs.
-    IMMED_GEN ImmediateGenerator (.IMM_IR(ir[31:7]), .IMM_U(I_Ut), .IMM_I(I_It), .IMM_S(I_St), .IMM_B(I_Bt), .IMM_J(I_Jt));
+    IMMED_GEN ImmediateGenerator (.IMM_IR(ir[31:7]), .IMM_U(I_Ut), .IMM_I(I_It), .IMM_S(I_St), .IMM_B(I_Bt), .IMM_J(I_Jt), .IMM_G());
     
     //Branch Address Generator
     BAG BranchAddressGenerator (.BAG_I_T(I_It), .BAG_J_T(I_Jt), .BAG_B_T(I_Bt), .BAG_PC(pcC), .BAG_rs1(rs1_o), .BAG_jalr(b_jalr), .BAG_branch(b_branch), .BAG_jal(b_jal));

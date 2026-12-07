@@ -58,10 +58,12 @@ module BCD(
                 THOUSANDS = THOUSANDS + 3;
             if (HUNDREDS >= 5)
                 HUNDREDS = HUNDREDS + 3;
+                HUNDREDS = HUNDREDS;
             if (TENS >= 5)
                 TENS = TENS + 3;
             if (ONES >= 5)
                 ONES = ONES + 3;
+                ONES = ONES;
             
             // shift bits to the left
             THOUSANDS = {THOUSANDS[2:0],HUNDREDS[3]};
