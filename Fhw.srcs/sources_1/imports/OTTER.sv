@@ -21,73 +21,73 @@
 
 
 module OTTER(
-    input CLK_O, RST,
-    input [31:0] IOBUS_IN,
-    output logic [31:0] IOBUS_OUT, IOBUS_ADDR,
-    output logic IOBUS_WR
+    input c, r,
+    input [31:0] ii,
+    output logic [31:0] io, ia,
+    output logic iw
     );
-    logic [31:0] pcC, dout2, rs2_o, rf_wo, b7, b8, b9, b10, b11, b12, pcFour, srcA_out, srcB_out, ir, alu_res, I_Ut, I_It, I_St, I_Bt, I_Jt, rs1_o, b3, b4, pcmux_output, b_jalr, b_branch, b_jal;
-    logic PCWrite_G, gt, equ, gtu, regWrite_G, br_eq_cu, alu_srcA_G, br_lt_cu, srcC, br_ltu_cu, memWE2_G, memRDEN1_G, memRDEN2_G, reset_G;
-    logic [3:0] alu_fun_G;
-    logic [1:0] alu_srcB_G, pcSource_G, rf_wr_sel_G;
-    CU_FSM CUFiniteStateMachine (.FSM_CLK(CLK_O), .FSM_RST(RST), .opcode(ir[6:0]), .FSM_PCWrite(PCWrite_G), .FSM_regWrite(regWrite_G), .FSM_memWE2(memWE2_G), .FSM_memRDEN1(memRDEN1_G), .FSM_memRDEN2(memRDEN2_G), .FSM_reset(reset_G));
-    CU_DCDR CUDecoder (.opcode(ir[6:0]), .func3(ir[14:12]), .func7(ir[30]), .br_eq(br_eq_cu),
-                        .br_lt(br_lt_cu),
-                        .br_ltu(br_ltu_cu),
-                        .alu_fun(alu_fun_G),
-                        .alu_srcB(alu_srcB_G),
-                        .pcSource(pcSource_G),
-                        .rf_wr_sel(rf_wr_sel_G),
-                        .alu_srcA(alu_srcA_G),
-                        .alu_srcC(srcC));
-    PROG_COUNT ProgramCounter (.PC_RST(reset_G), .PC_WRITE(PCWrite_G), .PC_DIN(pcmux_output), .PC_CLK(CLK_O), .PC_COUNT(pcC));
-    assign pcFour = pcC + 4;
-    pc_mux pc_MUX (.m_pcfour(pcFour), .m_jr(b_jalr), .m_b(b_branch), .m_j(b_jal), .m_pcs(pcSource_G), .m_out(pcmux_output));
-    Memory Memory (.MEM_CLK(CLK_O), .MEM_RDEN1(memRDEN1_G), .MEM_RDEN2(memRDEN2_G), .MEM_WE2(memWE2_G), .MEM_ADDR1(pcC[15:2]), .MEM_ADDR2(alu_res), .MEM_DIN2(rs2_o), .MEM_SIZE(ir[13:12]), .MEM_SIGN(ir[14]), .IO_IN(IOBUS_IN), .IO_WR(IOBUS_WR), .MEM_DOUT1(ir), .MEM_DOUT2(dout2));
-    REG_FILE RegisterFile (.en(regWrite_G),
-                            .adr1(ir[19:15]),
-                            .adr2(ir[24:20]),
-                            .w_adr(ir[11:7]),
-                            .w_data(rf_wo),
+    logic [31:0] variable, another_variable, help, sorry, common, uncommon, elite, pull, gold, b12, gamer, niche, rare, big, tiny, lol, bored, happy, enraged, slop, ugh, what, gaming, hello, bye, maybe, cola;
+    logic tired, noise, maker, gta, playstation, xbox, nintendo, atlus, emergency, apology, grey, white, red, green;
+    logic [3:0] yellow;
+    logic [1:0] blue, purple, orange;
+    CU_FSM CUFiniteStateMachine (.FSM_CLK(c), .FSM_RST(r), .opcode(big[6:0]), .FSM_PCWrite(tired), .FSM_regWrite(playstation), .FSM_memWE2(grey), .FSM_memRDEN1(white), .FSM_memRDEN2(red), .FSM_reset(green));
+    CU_DCDR CUDecoder (.opcode(big[6:0]), .func3(big[14:12]), .func7(big[30]), .br_eq(xbox),
+                        .br_lt(atlus),
+                        .br_ltu(apology),
+                        .alu_fun(yellow),
+                        .alu_srcB(blue),
+                        .pcSource(purple),
+                        .rf_wr_sel(orange),
+                        .alu_srcA(nintendo),
+                        .alu_srcC(emergency));
+    PROG_COUNT ProgramCounter (.PC_RST(green), .PC_WRITE(tired), .PC_DIN(hello), .PC_CLK(c), .PC_COUNT(variable));
+    assign gamer = variable + 4;
+    pc_mux pc_MUX (.m_pcfour(gamer), .m_jr(bye), .m_b(maybe), .m_j(cola), .m_pcs(purple), .m_out(hello));
+    Memory Memory (.MEM_CLK(c), .MEM_RDEN1(white), .MEM_RDEN2(red), .MEM_WE2(grey), .MEM_ADDR1(variable[15:2]), .MEM_ADDR2(tiny), .MEM_DIN2(help), .MEM_SIZE(big[13:12]), .MEM_SIGN(big[14]), .IO_IN(ii), .IO_WR(iw), .MEM_DOUT1(big), .MEM_DOUT2(another_variable));
+    REG_FILE RegisterFile (.en(playstation),
+                            .adr1(big[19:15]),
+                            .adr2(big[24:20]),
+                            .w_adr(big[11:7]),
+                            .w_data(sorry),
                             .bogus1(5'b0),
                             .bogus2(5'b0),
                             .boguswadr(5'b0),
-                            .R_CLK(CLK_O),
-                            .rs1(rs1_o),
-                            .rs2(rs2_o),
-                            .bogus3(b3),
-                            .bogus4(b4));
-    rf_wr_mux rf_wr_MUX (.rf_0(pcFour), .rf_1(32'b0), .rf_2(dout2), .rf_3(alu_res), .ch(rf_wr_sel_G), .rf_out(rf_wo));
-    BCG BranchConditionalGenerator (.BCG_INP1(rs1_o),
-                                    .BCG_INP2(rs2_o),
-                                    .BCG_br_eq(br_eq_cu),
-                                    .BCG_br_lt(br_lt_cu),
-                                    .BCG_br_gt(gt),
-                                    .BCG_br_equ(equ),
-                                    .BCG_br_ltu(br_ltu_cu),
-                                    .BCG_br_gtu(gtu));
-    IMMED_GEN ImmediateGenerator (.IMM_IR(ir[31:7]), .IMM_U(I_Ut), .IMM_I(I_It), .IMM_S(I_St), .IMM_B(I_Bt), .IMM_J(I_Jt), .IMM_G());
-    BAG BranchAddressGenerator (.BAG_I_T(I_It), .BAG_J_T(I_Jt), .BAG_B_T(I_Bt), .BAG_PC(pcC), .BAG_rs1(rs1_o), .BAG_jalr(b_jalr), .BAG_branch(b_branch), .BAG_jal(b_jal));
-    ALU ArithLogicUnit (.alu_fun(alu_fun_G),
-                        .srcA(srcA_out),
-                        .srcB(srcB_out),
+                            .R_CLK(c),
+                            .rs1(ugh),
+                            .rs2(help),
+                            .bogus3(what),
+                            .bogus4(gaming));
+    rf_wr_mux rf_wr_MUX (.rf_0(gamer), .rf_1(32'b0), .rf_2(another_variable), .rf_3(tiny), .ch(orange), .rf_out(sorry));
+    BCG BranchConditionalGenerator (.BCG_INP1(ugh),
+                                    .BCG_INP2(help),
+                                    .BCG_br_eq(xbox),
+                                    .BCG_br_lt(atlus),
+                                    .BCG_br_gt(noise),
+                                    .BCG_br_equ(maker),
+                                    .BCG_br_ltu(apology),
+                                    .BCG_br_gtu(gta));
+    IMMED_GEN ImmediateGenerator (.IMM_IR(big[31:7]), .IMM_U(lol), .IMM_I(bored), .IMM_S(happy), .IMM_B(enraged), .IMM_J(slop), .IMM_G());
+    BAG BranchAddressGenerator (.BAG_I_T(bored), .BAG_J_T(slop), .BAG_B_T(enraged), .BAG_PC(variable), .BAG_rs1(ugh), .BAG_jalr(bye), .BAG_branch(maybe), .BAG_jal(cola));
+    ALU ArithLogicUnit (.alu_fun(yellow),
+                        .srcA(niche),
+                        .srcB(rare),
                         .bogus1(32'b1),
                         .bogus2(32'b1),
                         .bogus3(32'b1),
                         .bogus4(32'b1),
                         .bogus5(32'b1),
                         .bogus6(32'b1),
-                        .alu_result(alu_res),
-                        .bogus7(b7),
-                        .bogus8(b8),
-                        .bogus9(b9),
-                        .bogus10(b10),
-                        .bogus11(b11),
+                        .alu_result(tiny),
+                        .bogus7(common),
+                        .bogus8(uncommon),
+                        .bogus9(elite),
+                        .bogus10(pull),
+                        .bogus11(gold),
                         .bogus12(b12));
-    srcA_mux srcA_MUX (.a_0(rs1_o), .a_1(I_Ut), .ch(alu_srcA_G), .a_out(srcA_out));
-    srcB_mux srcB_MUX (.b_0(rs2_o), .b_1(I_It), .b_2(I_St), .b_3(pcC), .ch(alu_srcB_G), .b_out(srcB_out));
-    assign IOBUS_ADDR = alu_res;
-    assign IOBUS_OUT = rs2_o;
+    srcA_mux srcA_MUX (.a_0(ugh), .a_1(lol), .ch(nintendo), .a_out(niche));
+    srcB_mux srcB_MUX (.b_0(help), .b_1(bored), .b_2(happy), .b_3(variable), .ch(blue), .b_out(rare));
+    assign ia = tiny;
+    assign io = help;
 endmodule
 
 module pc_mux(

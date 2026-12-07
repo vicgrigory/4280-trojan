@@ -48,9 +48,9 @@ module OTTER_Wrapper(
    logic [15:0] r_SSEG;
     
    // Declare OTTER_CPU ////////////////////////////////////////////////////
-   OTTER CPU (.RST(s_reset), .CLK_O(clk_50),
-                  .IOBUS_OUT(IOBUS_out), .IOBUS_IN(IOBUS_in),
-                  .IOBUS_ADDR(IOBUS_addr), .IOBUS_WR(IOBUS_wr));
+   OTTER CPU (.r(s_reset), .c(clk_50),
+                  .io(IOBUS_out), .ii(IOBUS_in),
+                  .ia(IOBUS_addr), .iw(IOBUS_wr));
 
    // Declare Seven Segment Display /////////////////////////////////////////
    SevSegDisp SSG_DISP (.DATA_IN(r_SSEG), .CLK(CLK), .MODE(1'b0),
