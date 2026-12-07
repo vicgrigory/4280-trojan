@@ -26,21 +26,32 @@ module OTTER(
     output logic [31:0] IOBUS_OUT, IOBUS_ADDR, // Output signals for the IOBUS address and data
     output logic IOBUS_WR // Output signal for the IOBUS write bit
     );
-    
-    //This does not include the interrupt signals because they are set to zero. If needed, can be added according to diagram.
-    
-    //Control Unit FSM
     logic [31:0] ir; // IR, the decoded instruction
     logic PCWrite_G, regWrite_G, memWE2_G, memRDEN1_G, memRDEN2_G, reset_G;
-    // G stands for Global, as in used as signals between modules.
-    CU_FSM CUFiniteStateMachine (.FSM_CLK(CLK_O), .FSM_RST(RST), .opcode(ir[6:0]), .FSM_PCWrite(PCWrite_G), .FSM_regWrite(regWrite_G), .FSM_memWE2(memWE2_G), .FSM_memRDEN1(memRDEN1_G), .FSM_memRDEN2(memRDEN2_G), .FSM_reset(reset_G));
-    
-    //Control Unit Deocder
     logic br_eq_cu, br_lt_cu, br_ltu_cu; // _cu, as in control unit. Specifically used for the signals between the Branch Conditional Generator and Control Unit Decoder
     logic [3:0] alu_fun_G; // ALU function output
     logic [1:0] alu_srcB_G, pcSource_G, rf_wr_sel_G; // Other output signals used for various modules
     logic alu_srcA_G; // and alu_srcA that is used for the MUX.
     logic srcC;
+    logic [31:0] pcmux_output; // Output for the program counter MUX. Inputted into the program counter.
+    logic [31:0] pcC, pcFour; // Outputs for the program counter, both the current instruction address and the next address
+    logic [31:0] alu_res; // ALU result, outputted from the arithmetic logic unit
+    logic [31:0] dout2, rs2_o; // dout2 and rs2_o, which both come from the Otter memory module and only have one path.
+    logic [31:0] b_jalr, b_branch, b_jal; // B for branch address generator. Inputs to the program counter MUX as possible branch instruction addresses
+    logic [31:0] rf_wo; // Output of the MUX that is controlled by the rf_wr_sel signal
+    logic [31:0] rs1_o, b3, b4; // Output from the Otter memory. _o is output.
+    logic gt, equ, gtu;
+    
+    
+    //This does not include the interrupt signals because they are set to zero. If needed, can be added according to diagram.
+    
+    //Control Unit FSM
+    
+    // G stands for Global, as in used as signals between modules.
+    CU_FSM CUFiniteStateMachine (.FSM_CLK(CLK_O), .FSM_RST(RST), .opcode(ir[6:0]), .FSM_PCWrite(PCWrite_G), .FSM_regWrite(regWrite_G), .FSM_memWE2(memWE2_G), .FSM_memRDEN1(memRDEN1_G), .FSM_memRDEN2(memRDEN2_G), .FSM_reset(reset_G));
+    
+    //Control Unit Deocder
+    
     CU_DCDR CUDecoder (.opcode(ir[6:0]),
                         .func3(ir[14:12]),
                         .func7(ir[30]),
@@ -55,22 +66,15 @@ module OTTER(
                         .alu_srcC(srcC));
     
     //Program Counter
-    logic [31:0] pcmux_output; // Output for the program counter MUX. Inputted into the program counter.
-    logic [31:0] pcC, pcFour; // Outputs for the program counter, both the current instruction address and the next address
     PROG_COUNT ProgramCounter (.PC_RST(reset_G), .PC_WRITE(PCWrite_G), .PC_DIN(pcmux_output), .PC_CLK(CLK_O), .PC_COUNT(pcC));
     //Program Counter MUX
     assign pcFour = pcC + 4; // Always keeps track of the next instruction in the list
-    logic [31:0] b_jalr, b_branch, b_jal; // B for branch address generator. Inputs to the program counter MUX as possible branch instruction addresses
     pc_mux pc_MUX (.m_pcfour(pcFour), .m_jr(b_jalr), .m_b(b_branch), .m_j(b_jal), .m_pcs(pcSource_G), .m_out(pcmux_output));
     
     //Memory
-    logic [31:0] alu_res; // ALU result, outputted from the arithmetic logic unit
-    logic [31:0] dout2, rs2_o; // dout2 and rs2_o, which both come from the Otter memory module and only have one path.
     Memory Memory (.MEM_CLK(CLK_O), .MEM_RDEN1(memRDEN1_G), .MEM_RDEN2(memRDEN2_G), .MEM_WE2(memWE2_G), .MEM_ADDR1(pcC[15:2]), .MEM_ADDR2(alu_res), .MEM_DIN2(rs2_o), .MEM_SIZE(ir[13:12]), .MEM_SIGN(ir[14]), .IO_IN(IOBUS_IN), .IO_WR(IOBUS_WR), .MEM_DOUT1(ir), .MEM_DOUT2(dout2));
     
     //RegFile
-    logic [31:0] rf_wo; // Output of the MUX that is controlled by the rf_wr_sel signal
-    logic [31:0] rs1_o, b3, b4; // Output from the Otter memory. _o is output.
     REG_FILE RegisterFile (.en(regWrite_G),
                             .adr1(ir[19:15]),
                             .adr2(ir[24:20]),
@@ -87,7 +91,6 @@ module OTTER(
     //RegFile MUX
     rf_wr_mux rf_wr_MUX (.rf_0(pcFour), .rf_1(32'b0), .rf_2(dout2), .rf_3(alu_res), .ch(rf_wr_sel_G), .rf_out(rf_wo));
     
-    logic gt, equ, gtu;
     //Branch Conditional Generator
     BCG BranchConditionalGenerator (.BCG_INP1(rs1_o),
                                     .BCG_INP2(rs2_o),
